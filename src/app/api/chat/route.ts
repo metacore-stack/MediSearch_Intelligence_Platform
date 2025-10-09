@@ -8,6 +8,7 @@ import { createClient } from "@supabase/supabase-js";
 import { checkUserRateLimit } from "@/lib/rate-limit";
 import { validateAccess } from "@/lib/polar-access-validation";
 import { getPolarTrackedModel } from "@/lib/polar-llm-strategy";
+import { randomUUID } from "node:crypto";
 
 // Allow streaming responses up to 120 seconds
 export const maxDuration = 180;
@@ -71,20 +72,26 @@ export async function POST(req: Request) {
           };
         });
 
+        // Create a new message object instead of mutating the existing one
+        const updatedMessage = { ...target };
+        
         if (Array.isArray(target.parts)) {
-          target.parts = [...target.parts, ...decodedParts];
+          updatedMessage.parts = [...target.parts, ...decodedParts];
         } else if (typeof target.content === "string") {
-          target.parts = [
+          updatedMessage.parts = [
             { type: "text", text: target.content },
             ...decodedParts,
           ];
-          delete target.content;
+          delete updatedMessage.content;
         } else if (Array.isArray(target.content)) {
           // Some formats may already be content array
-          target.content = [...target.content, ...decodedParts];
+          updatedMessage.content = [...target.content, ...decodedParts];
         } else {
-          target.parts = decodedParts;
+          updatedMessage.parts = decodedParts;
         }
+        
+        // Replace the message in the array with the new object
+        messages[targetIdx] = updatedMessage;
       }
     } catch (e) {
       console.warn("Failed to merge attachments into message", e);
@@ -769,98 +776,65 @@ async function saveMessageToSession(
       return;
     }
 
-    // Handle different message formats
-    let content = [];
-
-    if (message.parts) {
+    // Normalize message content into parts for consistent storage
+    let parts: any[] = [];
+    if (Array.isArray(message.parts)) {
       console.log("[saveMessageToSession] Using message.parts");
-      content = message.parts;
+      parts = message.parts;
     } else if (message.content) {
       console.log("[saveMessageToSession] Using message.content");
-      // If content is a string, wrap it in a text part
-      if (typeof message.content === "string") {
-        content = [{ type: "text", text: message.content }];
-      } else {
-        content = message.content;
-      }
-    } else if (message.text) {
+      parts =
+        typeof message.content === "string"
+          ? [{ type: "text", text: message.content }]
+          : Array.isArray(message.content)
+          ? message.content
+          : [];
+    } else if (typeof message.text === "string") {
       console.log("[saveMessageToSession] Using message.text");
-      content = [{ type: "text", text: message.text }];
+      parts = [{ type: "text", text: message.text }];
     } else {
-      console.log("[saveMessageToSession] No recognized content field found");
-      content = [{ type: "text", text: "No content found" }];
+      console.log(
+        "[saveMessageToSession] No recognized content field found; inserting placeholder"
+      );
+      parts = [{ type: "text", text: "No content found" }];
     }
 
-    // Ensure content is properly formatted for database storage
-    const contentData = {
-      parts: content,
-      contextResources: message.contextResources || null,
-    };
+    const contextResources =
+      (message as any)?.contextResources &&
+      Array.isArray((message as any).contextResources)
+        ? (message as any).contextResources
+        : null;
+
+    const existingTokenUsage =
+      (message as any)?.token_usage || (message as any)?.tokenUsage || null;
+
+    const tokenUsagePayload =
+      existingTokenUsage || contextResources
+        ? {
+            ...(typeof existingTokenUsage === "object" &&
+            existingTokenUsage !== null
+              ? existingTokenUsage
+              : existingTokenUsage != null
+              ? { value: existingTokenUsage }
+              : {}),
+            ...(contextResources ? { contextResources } : {}),
+          }
+        : null;
 
     const insertData = {
-      id: crypto.randomUUID(),
+      id: randomUUID(),
       session_id: sessionId,
       role: message.role,
-      content: contentData,
-      tool_calls: message.tool_calls || message.toolCalls || null,
-    };
-
-    console.log(
-      "[saveMessageToSession] Content data structure:",
-      JSON.stringify(contentData, null, 2)
-    );
+      content: parts,
+      tool_calls:
+        (message as any)?.tool_calls || (message as any)?.toolCalls || null,
+      token_usage: tokenUsagePayload,
+    } as const;
 
     console.log(
       "[saveMessageToSession] Inserting data:",
       JSON.stringify(insertData, null, 2)
     );
-
-    // Check if session exists first
-    console.log("[saveMessageToSession] Checking if session exists...");
-    const { data: sessionData, error: sessionError } = await supabase
-      .from("chat_sessions")
-      .select("id")
-      .eq("id", sessionId)
-      .single();
-
-    if (sessionError) {
-      console.error(
-        "[saveMessageToSession] Session does not exist:",
-        sessionError
-      );
-      console.log(
-        "[saveMessageToSession] Waiting 100ms and retrying session check..."
-      );
-
-      // Wait a bit for session to be fully created
-      await new Promise((resolve) => setTimeout(resolve, 100));
-
-      // Retry session check
-      const { data: retrySessionData, error: retrySessionError } =
-        await supabase
-          .from("chat_sessions")
-          .select("id")
-          .eq("id", sessionId)
-          .single();
-
-      if (retrySessionError) {
-        console.error(
-          "[saveMessageToSession] Session still does not exist after retry:",
-          retrySessionError
-        );
-        console.log(
-          "[saveMessageToSession] Cannot save message - session must be created first"
-        );
-        return;
-      } else {
-        console.log(
-          "[saveMessageToSession] Session exists after retry:",
-          retrySessionData
-        );
-      }
-    } else {
-      console.log("[saveMessageToSession] Session exists:", sessionData);
-    }
 
     const { data, error } = await supabase
       .from("chat_messages")
@@ -873,18 +847,10 @@ async function saveMessageToSession(
         "[saveMessageToSession] Error details:",
         JSON.stringify(error, null, 2)
       );
-      console.error("[saveMessageToSession] Error code:", error.code);
-      console.error("[saveMessageToSession] Error message:", error.message);
-      console.error("[saveMessageToSession] Error hint:", error.hint);
     } else {
       console.log("[saveMessageToSession] Successfully saved message:", data);
-      console.log("[saveMessageToSession] Saved message ID:", data?.[0]?.id);
     }
   } catch (error) {
     console.error("[saveMessageToSession] Exception:", error);
-    console.error(
-      "[saveMessageToSession] Exception stack:",
-      error instanceof Error ? error.stack : "No stack trace"
-    );
   }
 }
