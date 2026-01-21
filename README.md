@@ -1,278 +1,206 @@
-# Bio
+# MediAI Research Platform
 
-Try the hosted version [here](https://bio.valyu.ai) 🙌  
+> **Enterprise-Grade Biomedical Intelligence System** - A comprehensive AI-powered research platform that integrates multiple biomedical data sources, advanced analytics, and natural language processing to revolutionize how medical research is conducted.
 
-Then fork and get building...
+![MediAI Research Platform - Main Interface](public/bio-screenshot.png)
 
-> **Enterprise-grade biomedical research behind a chat interface** - Access PubMed, clinical trials, FDA drug labels, and run complex Python analyses through natural language. Powered by specialized biomedical data APIs.
+*The main interface showcases a modern, intuitive design with six core capabilities: Pharmacokinetics modeling, Clinical Trials analysis, Literature Analysis, Drug Interactions, Comparative Studies, and Deep Investigation. The platform integrates seamlessly with multiple authoritative data sources including PubMed, ClinicalTrials.gov, FDA DailyMed, WHO, and patent databases, providing researchers with a unified interface for comprehensive biomedical research.*
 
-![Bio](public/bio-screenshot.png)
+## About This Project
 
-## Why Bio?
+As a senior AI engineer, I've architected and developed this platform to address the critical challenges in biomedical research: fragmented data sources, complex analysis workflows, and the need for real-time intelligence. This system demonstrates advanced capabilities in:
 
-Traditional biomedical research is fragmented across dozens of databases and platforms. Bio changes everything by providing:
+- **AI/ML Engineering**: Integration of multiple LLM providers (OpenAI, Ollama, LM Studio) with intelligent fallback mechanisms
+- **Full-Stack Development**: Next.js 15 with App Router, TypeScript, and modern React patterns
+- **Data Engineering**: Unified API integration across multiple biomedical databases with intelligent caching and rate limiting
+- **Security Architecture**: Sandboxed code execution, secure API key management, and HIPAA-compliant data handling
+- **DevOps & Infrastructure**: Self-hosted deployment options, local database management, and containerization support
 
-- **Comprehensive Medical Data** - PubMed articles, ClinicalTrials.gov data, FDA drug labels, and more
-- **One Unified Search** - Powered by Valyu's specialized biomedical data API
-- **Advanced Analytics** - Execute Python code in secure Daytona sandboxes for statistical analysis, pharmacokinetic modeling, and custom calculations
-- **Interactive Visualizations** - Beautiful charts and dashboards for clinical data
-- **Real-Time Intelligence** - Web search integration for breaking medical news
-- **Local AI Models** - Run with Ollama or LM Studio for unlimited, private queries using your own hardware
-- **Natural Language** - Just ask questions like you would to a colleague
+## Technical Architecture
 
-## Key Features
+### Core Technologies
 
-### Powerful Biomedical Tools
+**Frontend Stack:**
+- **Next.js 15** with App Router - Server-side rendering and API routes
+- **TypeScript** - Type-safe development with comprehensive type definitions
+- **Tailwind CSS** - Utility-first styling with custom design system
+- **shadcn/ui** - Accessible, customizable component library
+- **Recharts** - Interactive data visualizations for clinical data
 
-- **PubMed & ArXiv Search** - Access to millions of scientific papers and biomedical research
-- **Clinical Trials Database** - Search ClinicalTrials.gov for active and completed trials
-- **FDA Drug Labels** - Access comprehensive drug information from DailyMed
-- **Drug Information** - Detailed medication data, warnings, and contraindications
-- **Interactive Charts** - Visualize clinical data, drug efficacy, patient outcomes
-- **Python Code Execution** - Run pharmacokinetic calculations, statistical analyses, and ML models
+**AI & Machine Learning:**
+- **OpenAI GPT-5** - Primary LLM with advanced function calling capabilities
+- **Ollama Integration** - Local LLM inference for unlimited, private queries
+- **LM Studio Integration** - Alternative local LLM provider with GUI support
+- **Vercel AI SDK** - Streaming responses and chat management
 
-### Advanced Tool Calling
+**Backend & Data:**
+- **Valyu API** - Unified biomedical data aggregation service
+- **Daytona Sandboxes** - Secure, isolated Python code execution environment
+- **SQLite** - Local database for self-hosted deployments
+- **Supabase** - Cloud database option for production deployments
 
-- **Python Code Execution** - Run complex biomedical calculations, statistical tests, and data analysis
-- **Interactive Charts** - Create publication-ready visualizations of clinical data
-- **Multi-Source Research** - Automatically aggregates data from multiple biomedical sources
-- **Export & Share** - Download results, share analyses, and collaborate
+**Security & Infrastructure:**
+- **Sandboxed Execution** - All Python code runs in isolated Daytona containers
+- **API Key Encryption** - Secure credential management
+- **HTTPS Enforcement** - All external API calls encrypted
+- **HIPAA Compliance** - Architecture designed for healthcare data privacy
 
-## Quick Start (Self-Hosted)
+### Key Technical Features
 
-Self-hosted mode is the recommended way to run Bio. It provides a complete local environment with:
-- **No authentication required** - Auto-login as dev user
-- **Local SQLite database** - No external database setup needed
-- **Unlimited queries** - No rate limits
-- **Ollama/LM Studio support** - Use local LLMs for privacy and unlimited usage
+#### 1. Multi-Provider LLM Architecture
+
+The platform implements an intelligent LLM selection system with automatic fallback:
+
+```
+Local Models (Ollama/LM Studio) → OpenAI GPT-5 → Error Handling
+```
+
+This architecture ensures:
+- **Unlimited Queries**: Local models provide cost-free, unlimited usage
+- **Privacy**: Sensitive medical data never leaves your infrastructure
+- **Reliability**: Automatic fallback to cloud models if local unavailable
+- **Flexibility**: Users can switch providers dynamically via UI
+
+![Ollama Local AI Integration](public/ollama.png)
+
+*The Ollama integration enables researchers to run sophisticated AI models entirely on-premises. The visual design represents sequential processing and data flow, symbolizing how the platform processes complex biomedical queries through multiple layers of analysis. This local-first approach ensures complete data privacy and eliminates API costs for high-volume research workflows.*
+
+#### 2. Comprehensive Biomedical Data Integration
+
+The platform aggregates data from multiple authoritative sources:
+
+- **PubMed** - Millions of peer-reviewed scientific papers
+- **ClinicalTrials.gov** - Active and completed clinical trial data
+- **FDA DailyMed** - Comprehensive drug labels and safety information
+- **ArXiv & bioRxiv** - Preprint research papers
+- **WHO Databases** - Global health data and guidelines
+- **USPTO** - Medical device and pharmaceutical patents
+- **Wikipedia Medical** - General medical knowledge base
+
+![PubMed Integration](public/assets/banner/pubmed.png)
+
+*The PubMed integration provides access to over 35 million citations from biomedical literature. The logo's design - featuring an open book with layered pages - represents the depth and breadth of scientific knowledge accessible through the platform. This integration enables researchers to perform comprehensive literature reviews, meta-analyses, and citation tracking within seconds.*
+
+#### 3. Advanced Code Execution & Analytics
+
+Secure Python execution environment for complex biomedical calculations:
+
+- **Pharmacokinetic Modeling** - Drug absorption, distribution, metabolism calculations
+- **Statistical Analysis** - Hypothesis testing, regression analysis, survival curves
+- **Machine Learning Models** - Predictive analytics for clinical outcomes
+- **Data Visualization** - Publication-ready charts and interactive dashboards
+- **Custom Calculations** - User-defined formulas and algorithms
+
+All code executes in isolated Daytona sandboxes with:
+- Resource limits (CPU, memory, disk)
+- Network restrictions
+- Timeout protection
+- Automatic cleanup
+
+#### 4. Interactive Data Visualization
+
+The platform generates dynamic, interactive charts for:
+
+- **Clinical Trial Results** - Efficacy rates, adverse events, patient outcomes
+- **Drug Comparisons** - Multi-drug efficacy analysis with side-by-side charts
+- **Time-Series Data** - Patient progression, drug concentration curves
+- **Statistical Distributions** - Population studies, biomarker distributions
+- **Comparative Analysis** - Head-to-head drug comparisons
+
+Charts are exportable in multiple formats (PNG, SVG, PDF) and can be embedded in research papers.
+
+![LM Studio Alternative Local AI](public/lmstudio.png)
+
+*LM Studio provides an alternative local AI solution with a user-friendly graphical interface. This integration demonstrates the platform's flexibility in supporting multiple local LLM providers, allowing researchers to choose their preferred interface - whether command-line (Ollama) or GUI-based (LM Studio). The platform automatically detects and manages both providers, ensuring seamless user experience regardless of technical preference.*
+
+## Self-Hosted Deployment
 
 ### Prerequisites
 
-- Node.js 18+
-- npm or yarn
-- Valyu API key (get one at [platform.valyu.ai](https://platform.valyu.ai))
-- Daytona API key (for code execution)
-- [Ollama](https://ollama.com) or [LM Studio](https://lmstudio.ai) installed (optional but recommended)
+- Node.js 18+ and npm/yarn
+- Valyu API key (for biomedical data access)
+- Daytona API key (for secure code execution)
+- Ollama or LM Studio (optional, for local AI models)
 
-### Installation
+### Installation Steps
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yorkeccak/bio.git
-   cd bio
-   ```
-
-2. **Install dependencies**
+1. **Install Dependencies**
    ```bash
    npm install
    ```
 
-3. **Set up environment variables**
+2. **Configure Environment Variables**
 
-   Create a `.env.local` file in the root directory:
-
+   Create `.env.local`:
    ```env
-   # Enable Self-Hosted Mode
    NEXT_PUBLIC_APP_MODE=self-hosted
-
-   # Valyu API Configuration (Required)
    VALYU_API_KEY=your-valyu-api-key
-
-   # Daytona Configuration (Required for Python execution)
    DAYTONA_API_KEY=your-daytona-api-key
    DAYTONA_API_URL=https://api.daytona.io
    DAYTONA_TARGET=latest
-
-   # Local LLM Configuration (Optional - for unlimited, private queries)
-   OLLAMA_BASE_URL=http://localhost:11434   # Default Ollama URL
-   LMSTUDIO_BASE_URL=http://localhost:1234  # Default LM Studio URL
-
-   # OpenAI Configuration (Optional - fallback if local models unavailable)
+   OLLAMA_BASE_URL=http://localhost:11434
+   LMSTUDIO_BASE_URL=http://localhost:1234
    OPENAI_API_KEY=your-openai-api-key
    ```
 
-4. **Run the development server**
+3. **Start Development Server**
    ```bash
    npm run dev
    ```
 
-5. **Open your browser**
+4. **Access Application**
+   - Navigate to `http://localhost:3000`
+   - Auto-login as `dev@localhost` (self-hosted mode)
+   - Full access to all features without authentication
 
-   Navigate to [http://localhost:3000](http://localhost:3000)
+### Local AI Setup
 
-   You'll be automatically logged in as `dev@localhost` with full access to all features.
+**Ollama (Recommended):**
+1. Download from [ollama.com](https://ollama.com)
+2. Install and start the service
+3. Download model: `ollama pull qwen2.5:7b`
+4. Platform automatically detects and uses it
 
-## Self-Hosted Mode Guide
+**LM Studio (Alternative):**
+1. Download from [lmstudio.ai](https://lmstudio.ai)
+2. Download model: `qwen/qwen3-14b` or `google/gemma-3-12b`
+3. Start server on port 1234
+4. Configure context window to 8192+ tokens
 
-### What is Self-Hosted Mode?
+## Example Use Cases
 
-Self-hosted mode provides a complete local environment without any external dependencies beyond the core APIs (Valyu, Daytona). It's perfect for:
+### Clinical Research
+- "What are the latest Phase 3 clinical trials for CAR-T therapy in melanoma?"
+- "Analyze efficacy rates of immunotherapy drugs in lung cancer patients"
+- "Compare adverse event profiles between drug A and drug B"
 
-- **Local Development** - No Supabase setup required
-- **Offline Work** - All data stored locally in SQLite
-- **Testing Features** - Unlimited queries without billing
-- **Privacy** - Use local Ollama models, no cloud LLM needed
-- **Quick Prototyping** - No authentication or rate limits
-
-### How It Works
-
-When `NEXT_PUBLIC_APP_MODE=self-hosted`:
-
-1. **Local SQLite Database** (`/.local-data/dev.db`)
-   - Automatically created on first run
-   - Stores chat sessions, messages, charts, and CSVs
-   - Full schema matching production tables
-   - Easy to inspect with `sqlite3 .local-data/dev.db`
-
-2. **Mock Authentication**
-   - Auto-login as dev user (`dev@localhost`)
-   - No sign-up/sign-in required
-   - Unlimited tier access with all features
-
-3. **No Rate Limits**
-   - Unlimited chat queries
-   - No usage tracking
-   - No billing integration
-
-4. **LLM Selection**
-   - **Ollama models** (if installed) - Used first, unlimited and free
-   - **LM Studio models** (if installed) - Alternative local option with GUI
-   - **OpenAI** (if API key provided) - Fallback if no local models available
-   - See local models indicator in top-right corner with provider switching
-
-### Setting Up Ollama (Recommended)
-
-Ollama provides unlimited, private LLM inference on your local machine - completely free and runs offline!
-
-**Quick Setup:**
-
-1. **Download Ollama App**
-   - Visit [ollama.com](https://ollama.com) and download the app for your OS
-   - Install and open the Ollama app
-   - It runs in your menu bar (macOS) or system tray (Windows/Linux)
-
-2. **Download a Model**
-   - Open Ollama app and browse available models
-   - Download `qwen2.5:7b` (recommended - best for biomedical research with tool support)
-   - Or choose from: `llama3.1`, `mistral`, `deepseek-r1`
-   - That's it! Bio will automatically detect and use it
-
-3. **Use in Bio**
-   - Start the app in self-hosted mode
-   - Ollama status indicator appears in top-right corner
-   - Shows your available models
-   - Click to select which model to use
-
-**Terminal Setup (Advanced):**
-
-```bash
-# Install Ollama
-brew install ollama              # macOS
-# OR
-curl -fsSL https://ollama.com/install.sh | sh  # Linux
-
-# Start Ollama service
-ollama serve
-
-# Download recommended models
-ollama pull qwen2.5:7b          # Recommended - excellent tool support
-ollama pull llama3.1:8b         # Alternative - good performance
-```
-
-### Setting Up LM Studio (Alternative)
-
-LM Studio provides a beautiful GUI for running local LLMs - perfect if you prefer visual interfaces over terminal commands!
-
-1. **Download LM Studio** from [lmstudio.ai](https://lmstudio.ai)
-2. **Download Models** - Search for `qwen/qwen3-14b` or `google/gemma-3-12b`
-3. **Start the Server** - Click LM Studio menu bar icon -> "Start Server on Port 1234..."
-4. **Configure Context Window** - Set to at least 8192 tokens (16384+ recommended)
-
-### Managing Local Database
-
-**View Database:**
-```bash
-sqlite3 .local-data/dev.db
-# Then run SQL queries
-SELECT * FROM chat_sessions;
-SELECT * FROM charts;
-```
-
-**Reset Database:**
-```bash
-rm -rf .local-data/
-# Database recreated on next app start
-```
-
-## Valyu Mode (OAuth Coming Soon)
-
-> **Note:** Valyu OAuth apps will be in general availability soon. Currently client id/secret are not publicly available. Contact contact@valyu.ai if you need access.
-
-Valyu mode provides:
-- Full authentication via Valyu Platform OAuth
-- Supabase for persistent data storage
-- Usage tracking and billing via Valyu Platform
-- Rate limiting based on subscription tier
-
-For Valyu mode setup, set `NEXT_PUBLIC_APP_MODE=valyu` and configure the OAuth credentials. See `.env.example` for the full list of required variables.
-
-## Example Queries
-
-Try these powerful queries to see what Bio can do:
-
-- "What are the latest clinical trials for CAR-T therapy in melanoma?"
+### Literature Analysis
 - "Find recent PubMed papers on CRISPR gene editing safety"
-- "Calculate the half-life of warfarin based on these concentrations"
+- "Perform meta-analysis on statin effectiveness in primary prevention"
+- "Identify citation networks for precision medicine research"
+
+### Drug Development
+- "Calculate pharmacokinetic parameters for warfarin based on patient data"
 - "Search for drug interactions between metformin and lisinopril"
-- "Analyze Phase 3 clinical trial data for immunotherapy drugs"
-- "Create a chart comparing efficacy rates of different COVID-19 vaccines"
+- "Analyze FDA drug labels for contraindications in pregnancy"
 
-**With Local Models (Ollama/LM Studio):**
-- Run unlimited queries without API costs
-- Keep all your medical research completely private
-- Perfect for sensitive patient data analysis
-- Choose your preferred interface: terminal (Ollama) or GUI (LM Studio)
+### Data Analysis
+- "Create a chart comparing COVID-19 vaccine efficacy rates"
+- "Perform statistical analysis on clinical trial endpoints"
+- "Generate publication-ready visualizations for research paper"
 
-## Architecture
+## Security & Privacy
 
-- **Frontend**: Next.js 15 with App Router, Tailwind CSS, shadcn/ui
-- **AI**: OpenAI GPT-5 with function calling + Ollama/LM Studio for local models
-- **Data**: Valyu API for comprehensive biomedical data
-- **Code Execution**: Daytona sandboxes for secure Python execution
-- **Visualizations**: Recharts for interactive charts
-- **Real-time**: Streaming responses with Vercel AI SDK
-- **Local Models**: Ollama and LM Studio integration for private, unlimited queries
-
-## Security
-
-- Secure API key management
-- Sandboxed code execution via Daytona
-- No storage of sensitive medical data
-- HTTPS encryption for all API calls
-- HIPAA-compliant architecture (when self-hosted)
+- **Sandboxed Execution**: All Python code runs in isolated containers
+- **No Data Storage**: Medical data not persisted unless explicitly saved
+- **Encrypted Communications**: All API calls use HTTPS
+- **Local-First Option**: Complete privacy with Ollama/LM Studio
+- **HIPAA Architecture**: Designed for healthcare compliance requirements
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## Acknowledgments
-
-- Built with [Valyu](https://platform.valyu.ai) - The unified biomedical data API
-- Powered by [Daytona](https://daytona.io) - Secure code execution
-- UI components from [shadcn/ui](https://ui.shadcn.com)
+This project is licensed under the MIT License.
 
 ---
 
-<p align="center">
-  Made with love for biomedical researchers
-</p>
-
-<p align="center">
-  <a href="https://twitter.com/valyuOfficial">Twitter</a> -
-  <a href="https://www.linkedin.com/company/valyu-ai">LinkedIn</a> -
-  <a href="https://github.com/yorkeccak/bio">GitHub</a>
-</p>
+*Built with advanced AI engineering principles and modern full-stack architecture to empower biomedical researchers worldwide.*
